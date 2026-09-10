@@ -1,0 +1,64 @@
+name: Release Dongpeng UI Design Skill
+
+on:
+  push:
+    tags:
+      - "skill-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+
+      - name: Build portable skill package
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#skill-v}"
+          PACKAGE="dongpeng-ui-design-skill-v${VERSION}"
+          STAGING="release/${PACKAGE}"
+
+          mkdir -p "${STAGING}/assets/brand" "${STAGING}/prompts" "${STAGING}/examples"
+          cp DESIGN.md "${STAGING}/DESIGN.md"
+          cp assets/brand/东鹏-logo.svg "${STAGING}/assets/brand/东鹏-logo.svg"
+          cp assets/brand/方形logo.svg "${STAGING}/assets/brand/方形logo.svg"
+          cp -R skill/prompts/. "${STAGING}/prompts/"
+          cp -R skill/examples/. "${STAGING}/examples/"
+
+          # In the repository, the Skill reads the root source. In the portable
+          # package, DESIGN.md and assets live beside SKILL.md.
+          sed \
+            -e 's|](../DESIGN.md)|](./DESIGN.md)|g' \
+            -e 's|`../DESIGN.md`|`./DESIGN.md`|g' \
+            -e 's|DESIGN.md v3.4.1|DESIGN.md v'"${VERSION}"'|g' \
+            skill/SKILL.md > "${STAGING}/SKILL.md"
+          sed \
+            -e 's|](../DESIGN.md)|](./DESIGN.md)|g' \
+            -e 's|`../DESIGN.md`|`./DESIGN.md`|g' \
+            -e 's|DESIGN.md v3.4.1|DESIGN.md v'"${VERSION}"'|g' \
+            skill/README.md > "${STAGING}/README.md"
+
+          (cd release && zip -r "../${PACKAGE}.zip" "${PACKAGE}")
+          echo "asset=${PACKAGE}.zip" >> "$GITHUB_OUTPUT"
+          echo "title=Dongpeng UI Design Skill v${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release and upload package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" \
+              "${{ steps.package.outputs.asset }}" \
+              --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --title "${{ steps.package.outputs.title }}" \
+              --generate-notes \
+              "${{ steps.package.outputs.asset }}"
+          fi

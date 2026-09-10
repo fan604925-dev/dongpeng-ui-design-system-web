@@ -13,6 +13,12 @@
 
 直接打开 `index.html`，或在本目录启动任意静态文件服务。
 
+## AI Design Skill 下载
+
+需要在 Codex、WorkBuddy 或支持本地 Skill 的 AI 工具中复用东鹏设计规范时，请从本仓库右侧的 **Releases** 下载 `dongpeng-ui-design-skill-<版本号>.zip`。
+
+该安装包包含 `SKILL.md`、当前 `DESIGN.md`、`assets/brand/` 中的正式 Logo、Prompt 模板和 RTM 示例；它不包含网页源码或课程资料。请不要只复制 `skill/` 文件夹，因为该文件夹在仓库内会引用根目录规范。
+
 ## 设计底座
 
 - 品牌主色：`#E61817`

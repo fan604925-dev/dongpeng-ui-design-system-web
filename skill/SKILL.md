@@ -13,7 +13,9 @@ Generate enterprise application pages that follow the Dongpeng Design System and
 
 Read [`../DESIGN.md`](../DESIGN.md) before every task. Do not duplicate, override, or invent Design System rules in this skill.
 
-Source version: `DESIGN.md v3.4.0 Stable`.
+Source version: `DESIGN.md v3.4.1`.
+
+The repository source is intentionally referenced from the repository root. The downloadable Release package rewrites this reference to its bundled `./DESIGN.md` and includes `assets/brand/`; consumers should install the Release ZIP rather than copying this folder by itself.
 
 ## Workflow
 

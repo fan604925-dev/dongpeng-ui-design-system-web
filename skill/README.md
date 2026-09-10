@@ -6,8 +6,19 @@ It references [`../DESIGN.md`](../DESIGN.md) as its only Design System source. T
 
 ## Version
 
-- Design System Source: `DESIGN.md v3.4.0 Stable`
+- Design System Source: `DESIGN.md v3.4.1`
 - Skill structure: `skill/`
+
+## Download and install
+
+For a reusable installation, download the `dongpeng-ui-design-skill-<version>.zip` file from this repository's **Releases** page. The ZIP is generated from the current repository source and includes:
+
+- `SKILL.md`
+- `DESIGN.md`
+- `assets/brand/东鹏-logo.svg` and `assets/brand/方形logo.svg`
+- prompt templates and the RTM example
+
+Do not copy only this `skill/` folder into another AI tool: its repository source intentionally refers to the root `DESIGN.md`. Use the Release ZIP when installing elsewhere.
 
 ## Structure
 
