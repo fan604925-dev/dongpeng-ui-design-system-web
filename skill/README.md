@@ -6,7 +6,7 @@ It references [`../DESIGN.md`](../DESIGN.md) as its only Design System source. T
 
 ## Version
 
-- Design System Source: `DESIGN.md v3.4.1`
+- Design System Source: `DESIGN.md v3.5.0`
 - Skill structure: `skill/`
 
 ## Download and install

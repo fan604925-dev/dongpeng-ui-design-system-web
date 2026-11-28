@@ -36,12 +36,12 @@ jobs:
           sed \
             -e 's|](../DESIGN.md)|](./DESIGN.md)|g' \
             -e 's|`../DESIGN.md`|`./DESIGN.md`|g' \
-            -e 's|DESIGN.md v3.4.1|DESIGN.md v'"${VERSION}"'|g' \
+            -e 's|DESIGN.md v3.5.0|DESIGN.md v'"${VERSION}"'|g' \
             skill/SKILL.md > "${STAGING}/SKILL.md"
           sed \
             -e 's|](../DESIGN.md)|](./DESIGN.md)|g' \
             -e 's|`../DESIGN.md`|`./DESIGN.md`|g' \
-            -e 's|DESIGN.md v3.4.1|DESIGN.md v'"${VERSION}"'|g' \
+            -e 's|DESIGN.md v3.5.0|DESIGN.md v'"${VERSION}"'|g' \
             skill/README.md > "${STAGING}/README.md"
 
           (cd release && zip -r "../${PACKAGE}.zip" "${PACKAGE}")
